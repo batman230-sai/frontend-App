@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "17709626276",
+    "firebase_url": "https://battery-health-demo-de26f-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "battery-health-demo-de26f",
+    "storage_bucket": "battery-health-demo-de26f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:17709626276:android:db0c2c91fe75576c108731",
+        "android_client_info": {
+          "package_name": "com.battery.pred"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-L1JZWAUdilSwIRoZ8iwSAPf1kmg-0YY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

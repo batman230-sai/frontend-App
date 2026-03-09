@@ -1,3 +1,4 @@
+import 'dart:math' show max, min;
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -69,10 +70,7 @@ class _DashboardState extends State<Dashboard> {
             return Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    Color(0xFF4facfe),
-                    Color(0xFF00f2fe),
-                  ],
+                  colors: [Color(0xFF4facfe), Color(0xFF00f2fe)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -89,10 +87,7 @@ class _DashboardState extends State<Dashboard> {
             return Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    Color(0xFF4facfe),
-                    Color(0xFF00f2fe),
-                  ],
+                  colors: [Color(0xFF4facfe), Color(0xFF00f2fe)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -111,10 +106,7 @@ class _DashboardState extends State<Dashboard> {
             return Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    Color(0xFF4facfe),
-                    Color(0xFF00f2fe),
-                  ],
+                  colors: [Color(0xFF4facfe), Color(0xFF00f2fe)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -130,17 +122,13 @@ class _DashboardState extends State<Dashboard> {
 
           final int batterySOC = batteryData.soc.toInt();
           Color alertColor = batterySOC > 20 ? Colors.green : Colors.red;
-          String alertText =
-              batterySOC > 20 ? "Battery Healthy" : "Battery Low";
+          String alertText = batterySOC > 20 ? "Battery Healthy" : "Battery Low";
           String alertIcon = batterySOC > 20 ? "✓" : "!";
 
           return Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [
-                  Color(0xFF4facfe),
-                  Color(0xFF00f2fe),
-                ],
+                colors: [Color(0xFF4facfe), Color(0xFF00f2fe)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -150,8 +138,7 @@ class _DashboardState extends State<Dashboard> {
                 children: [
                   // Header
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -160,21 +147,15 @@ class _DashboardState extends State<Dashboard> {
                           children: [
                             Text(
                               "Battery Monitor",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineSmall
-                                  ?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             const SizedBox(height: 4),
                             const Text(
                               "Real-time monitoring",
-                              style: TextStyle(
-                                color: Colors.white70,
-                                fontSize: 12,
-                              ),
+                              style: TextStyle(color: Colors.white70, fontSize: 12),
                             ),
                           ],
                         ),
@@ -184,11 +165,7 @@ class _DashboardState extends State<Dashboard> {
                             color: Colors.white.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Icon(
-                            Icons.battery_full,
-                            color: Colors.white,
-                            size: 24,
-                          ),
+                          child: const Icon(Icons.battery_full, color: Colors.white, size: 24),
                         ),
                       ],
                     ),
@@ -205,12 +182,8 @@ class _DashboardState extends State<Dashboard> {
                           title: Row(
                             children: [
                               Icon(
-                                batterySOC > 20
-                                    ? Icons.check_circle
-                                    : Icons.warning,
-                                color: batterySOC > 20
-                                    ? Colors.green
-                                    : Colors.red,
+                                batterySOC > 20 ? Icons.check_circle : Icons.warning,
+                                color: batterySOC > 20 ? Colors.green : Colors.red,
                               ),
                               const SizedBox(width: 8),
                               const Text("Battery Status"),
@@ -223,9 +196,7 @@ class _DashboardState extends State<Dashboard> {
                           ),
                           actions: [
                             TextButton(
-                              onPressed: () {
-                                Navigator.pop(context);
-                              },
+                              onPressed: () => Navigator.pop(context),
                               child: const Text("OK"),
                             )
                           ],
@@ -234,8 +205,7 @@ class _DashboardState extends State<Dashboard> {
                     },
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                       decoration: BoxDecoration(
                         color: alertColor.withOpacity(0.9),
                         borderRadius: BorderRadius.circular(16),
@@ -271,11 +241,7 @@ class _DashboardState extends State<Dashboard> {
                               ),
                             ],
                           ),
-                          const Icon(
-                            Icons.arrow_forward_ios,
-                            color: Colors.white,
-                            size: 16,
-                          ),
+                          const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
                         ],
                       ),
                     ),
@@ -298,14 +264,7 @@ class _DashboardState extends State<Dashboard> {
                                   "SOC",
                                   "State of Charge",
                                   Icons.battery_charging_full,
-                                  () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => const SocScreen(),
-                                      ),
-                                    );
-                                  },
+                                  () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SocScreen())),
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -315,14 +274,7 @@ class _DashboardState extends State<Dashboard> {
                                   "SOH",
                                   "State of Health",
                                   Icons.favorite,
-                                  () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => const SohScreen(),
-                                      ),
-                                    );
-                                  },
+                                  () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SohScreen())),
                                 ),
                               ),
                             ],
@@ -375,13 +327,7 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
-  Widget _buildDataButton(
-    BuildContext context,
-    String title,
-    String subtitle,
-    IconData icon,
-    VoidCallback onTap,
-  ) {
+  Widget _buildDataButton(BuildContext context, String title, String subtitle, IconData icon, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -390,103 +336,47 @@ class _DashboardState extends State<Dashboard> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            ),
+            BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 4)),
           ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              color: const Color(0xFF4facfe),
-              size: 28,
-            ),
+            Icon(icon, color: const Color(0xFF4facfe), size: 28),
             const SizedBox(height: 8),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
+            Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
             const SizedBox(height: 4),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 11,
-                color: Colors.grey,
-              ),
-            ),
+            Text(subtitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: Colors.grey)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildMetricCard(
-    String value,
-    String label,
-    String unit,
-    Color color,
-    IconData icon,
-  ) {
+  Widget _buildMetricCard(String value, String label, String unit, Color color, IconData icon) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
-          BoxShadow(
-            color: color.withOpacity(0.2),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
+          BoxShadow(color: color.withOpacity(0.2), blurRadius: 8, offset: const Offset(0, 4)),
         ],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            icon,
-            color: color,
-            size: 24,
-          ),
+          Icon(icon, color: color, size: 24),
           const SizedBox(height: 8),
           RichText(
             text: TextSpan(
               children: [
-                TextSpan(
-                  text: value,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
-                ),
-                TextSpan(
-                  text: unit,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
-                  ),
-                ),
+                TextSpan(text: value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
+                TextSpan(text: unit, style: const TextStyle(fontSize: 12, color: Colors.grey)),
               ],
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 10,
-              color: Colors.grey,
-            ),
-          ),
+          Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: Colors.grey)),
         ],
       ),
     );
@@ -500,8 +390,7 @@ class SocScreen extends StatefulWidget {
   State<SocScreen> createState() => _SocScreenState();
 }
 
-class _SocScreenState extends State<SocScreen>
-    with SingleTickerProviderStateMixin {
+class _SocScreenState extends State<SocScreen> with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _progressAnimation;
   final BatteryService _batteryService = BatteryService();
@@ -511,10 +400,7 @@ class _SocScreenState extends State<SocScreen>
   void initState() {
     super.initState();
     _batteryDataStream = _batteryService.getBatteryDataStream();
-    _animationController = AnimationController(
-      duration: const Duration(seconds: 2),
-      vsync: this,
-    );
+    _animationController = AnimationController(duration: const Duration(seconds: 2), vsync: this);
   }
 
   @override
@@ -526,10 +412,7 @@ class _SocScreenState extends State<SocScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("State of Charge"),
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text("State of Charge"), elevation: 0),
       extendBodyBehindAppBar: true,
       body: StreamBuilder<BatteryData>(
         stream: _batteryDataStream,
@@ -537,110 +420,80 @@ class _SocScreenState extends State<SocScreen>
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Container(
               decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Color(0xFF4facfe),
-                    Color(0xFF00f2fe),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                gradient: LinearGradient(colors: [Color(0xFF4facfe), Color(0xFF00f2fe)], begin: Alignment.topLeft, end: Alignment.bottomRight),
               ),
-              child: const Center(
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation(Colors.white),
-                ),
-              ),
+              child: const Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation(Colors.white))),
             );
           }
 
           final batteryData = snapshot.data;
-          final batterySOC = batteryData?.soc.toInt() ?? 75;
+          final batterySOC = batteryData?.soc ?? 0.0;
+          final currentA = batteryData?.current ?? 0.0;
 
-          // Animate to the new value
-          _progressAnimation = Tween<double>(begin: 0, end: batterySOC / 100)
-              .animate(
-            CurvedAnimation(
-                parent: _animationController, curve: Curves.easeOutCubic),
+          // DYNAMIC MATH: Calculate realistic drain rate and time remaining
+          String remainingText = "Standby";
+          String drainRateText = "0.0%/hr";
+          
+          if (currentA < 0) {
+            double drainRate = currentA.abs(); 
+            if (drainRate > 0) {
+               double hrsRemaining = batterySOC / drainRate;
+               int h = hrsRemaining.floor();
+               int m = ((hrsRemaining - h) * 60).round();
+               remainingText = "${h}h ${m}m";
+               drainRateText = "-${drainRate.toStringAsFixed(1)}%/hr";
+            }
+          } else if (currentA > 0) {
+            double chargeRate = currentA;
+            if (chargeRate > 0) {
+               double hrsToFull = (100.0 - batterySOC) / chargeRate;
+               int h = hrsToFull.floor();
+               int m = ((hrsToFull - h) * 60).round();
+               remainingText = "Full in ${h}h ${m}m";
+               drainRateText = "+${chargeRate.toStringAsFixed(1)}%/hr";
+            }
+          }
+
+          _progressAnimation = Tween<double>(begin: 0, end: batterySOC / 100).animate(
+            CurvedAnimation(parent: _animationController, curve: Curves.easeOutCubic),
           );
 
-          if (!_animationController.isAnimating) {
-            _animationController.forward(from: 0.0);
-          }
+          if (!_animationController.isAnimating) _animationController.forward(from: 0.0);
 
           Color progressColor = batterySOC > 20 ? Colors.green : Colors.red;
 
           return Container(
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xFF4facfe),
-                  Color(0xFF00f2fe),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              gradient: LinearGradient(colors: [Color(0xFF4facfe), Color(0xFF00f2fe)], begin: Alignment.topLeft, end: Alignment.bottomRight),
             ),
             child: SafeArea(
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Progress Circle with Animation
                     AnimatedBuilder(
                       animation: _progressAnimation,
                       builder: (context, child) {
                         return Stack(
                           alignment: Alignment.center,
                           children: [
-                            // Outer ring
                             Container(
-                              width: 260,
-                              height: 260,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: progressColor.withOpacity(0.3),
-                                    blurRadius: 20,
-                                    spreadRadius: 5,
-                                  ),
-                                ],
-                              ),
+                              width: 260, height: 260,
+                              decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: progressColor.withOpacity(0.3), blurRadius: 20, spreadRadius: 5)]),
                             ),
-                            // Circular Indicator
                             SizedBox(
-                              width: 240,
-                              height: 240,
-                              child: CircularProgressIndicator(
-                                value: _progressAnimation.value,
-                                strokeWidth: 12,
-                                backgroundColor: Colors.white24,
-                                valueColor:
-                                    AlwaysStoppedAnimation(progressColor),
-                              ),
+                              width: 240, height: 240,
+                              child: CircularProgressIndicator(value: _progressAnimation.value, strokeWidth: 12, backgroundColor: Colors.white24, valueColor: AlwaysStoppedAnimation(progressColor)),
                             ),
-                            // Center text
                             Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  "${(_progressAnimation.value * batterySOC).toStringAsFixed(0)}%",
-                                  style: const TextStyle(
-                                    fontSize: 48,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
+                                  "${(_progressAnimation.value * 100).toStringAsFixed(1)}%",
+                                  style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold, color: Colors.white),
                                 ),
                                 const SizedBox(height: 8),
-                                const Text(
-                                  "Battery Percentage",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.white70,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
+                                const Text("Battery Percentage", style: TextStyle(fontSize: 14, color: Colors.white70, fontWeight: FontWeight.w500)),
                               ],
                             ),
                           ],
@@ -650,76 +503,42 @@ class _SocScreenState extends State<SocScreen>
 
                     const SizedBox(height: 60),
 
-                    // Status Card
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 24, vertical: 20),
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.15),
-                            blurRadius: 12,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
+                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.15), blurRadius: 12, offset: const Offset(0, 8))],
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          _buildStatusItem(
-                            icon: Icons.hourglass_bottom,
-                            label: "Remaining",
-                            value: "4h 20m",
-                          ),
-                          Container(
-                            width: 1,
-                            height: 50,
-                            color: Colors.grey[300],
-                          ),
-                          _buildStatusItem(
-                            icon: Icons.trending_down,
-                            label: "Drain Rate",
-                            value: "5%/hr",
-                          ),
+                          _buildStatusItem(icon: Icons.hourglass_bottom, label: "Time", value: remainingText),
+                          Container(width: 1, height: 50, color: Colors.grey[300]),
+                          _buildStatusItem(icon: Icons.trending_down, label: "Rate", value: drainRateText),
                         ],
                       ),
                     ),
 
                     const SizedBox(height: 30),
 
-                    // Info Card
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: Colors.white24,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: Colors.white24, width: 1.5),
                       ),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.info,
-                            color: Colors.white,
-                            size: 20,
-                          ),
+                          const Icon(Icons.info, color: Colors.white, size: 20),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              batterySOC > 20
-                                  ? "Battery is in good condition"
-                                  : "Battery needs charging soon",
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
-                                height: 1.4,
-                              ),
+                              batterySOC > 20 ? "Battery is in good condition" : "Battery needs charging soon",
+                              style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.4),
                             ),
                           ),
                         ],
@@ -735,36 +554,15 @@ class _SocScreenState extends State<SocScreen>
     );
   }
 
-  Widget _buildStatusItem({
-    required IconData icon,
-    required String label,
-    required String value,
-  }) {
+  Widget _buildStatusItem({required IconData icon, required String label, required String value}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          icon,
-          color: const Color(0xFF4facfe),
-          size: 24,
-        ),
+        Icon(icon, color: const Color(0xFF4facfe), size: 24),
         const SizedBox(height: 8),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.grey,
-          ),
-        ),
+        Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
         const SizedBox(height: 4),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: Colors.black87,
-          ),
-        ),
+        Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87)),
       ],
     );
   }
@@ -777,8 +575,7 @@ class SohScreen extends StatefulWidget {
   State<SohScreen> createState() => _SohScreenState();
 }
 
-class _SohScreenState extends State<SohScreen>
-    with SingleTickerProviderStateMixin {
+class _SohScreenState extends State<SohScreen> with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
   final BatteryService _batteryService = BatteryService();
@@ -790,16 +587,8 @@ class _SohScreenState extends State<SohScreen>
     super.initState();
     _batteryDataStream = _batteryService.getBatteryDataStream();
     _historicalDataFuture = _batteryService.getHistoricalData(limit: 50);
-
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 800),
-      vsync: this,
-    );
-
-    _scaleAnimation = Tween<double>(begin: 0.5, end: 1).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
-    );
-
+    _animationController = AnimationController(duration: const Duration(milliseconds: 800), vsync: this);
+    _scaleAnimation = Tween<double>(begin: 0.5, end: 1).animate(CurvedAnimation(parent: _animationController, curve: Curves.elasticOut));
     _animationController.forward();
   }
 
@@ -812,116 +601,53 @@ class _SohScreenState extends State<SohScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("State of Health"),
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text("State of Health"), elevation: 0),
       extendBodyBehindAppBar: true,
       body: StreamBuilder<BatteryData>(
         stream: _batteryDataStream,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Color(0xFF4facfe),
-                    Color(0xFF00f2fe),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              child: const Center(
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation(Colors.white),
-                ),
-              ),
+              decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF4facfe), Color(0xFF00f2fe)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+              child: const Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation(Colors.white))),
             );
           }
 
           final batteryData = snapshot.data;
-          final batteryHealth = batteryData?.soh.toInt() ?? 92;
-          final cycleCount = batteryData?.cycleCount ?? 245;
-          final capacityFade = batteryData?.capacityFade ?? 8.0;
-          final estimatedLife = batteryData?.estimatedRemainingLife ?? 3;
+          final batteryHealth = batteryData?.soh.toInt() ?? 100;
+          final cycleCount = batteryData?.cycleCount ?? 0;
+          final capacityFade = batteryData?.capacityFade ?? 0.0;
+          final estimatedLife = batteryData?.estimatedRemainingLife ?? 5;
 
           String status = batteryHealth > 80 ? "Good Condition" : "Moderate";
-
           Color statusColor = batteryHealth > 80 ? Colors.green : Colors.orange;
 
           return Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xFF4facfe),
-                  Color(0xFF00f2fe),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
+            decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF4facfe), Color(0xFF00f2fe)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
             child: SafeArea(
               child: SingleChildScrollView(
                 child: Column(
                   children: [
                     const SizedBox(height: 20),
 
-                    // Animated Health Circle
                     ScaleTransition(
                       scale: _scaleAnimation,
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          // Glow effect
                           Container(
-                            width: 240,
-                            height: 240,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: statusColor.withOpacity(0.4),
-                                  blurRadius: 25,
-                                  spreadRadius: 8,
-                                ),
-                              ],
-                            ),
+                            width: 240, height: 240,
+                            decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: statusColor.withOpacity(0.4), blurRadius: 25, spreadRadius: 8)]),
                           ),
-                          // Main circle
                           Container(
-                            width: 220,
-                            height: 220,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 15,
-                                  offset: const Offset(0, 8),
-                                ),
-                              ],
-                            ),
+                            width: 220, height: 220,
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white, boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 15, offset: const Offset(0, 8))]),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  "$batteryHealth%",
-                                  style: const TextStyle(
-                                    fontSize: 52,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87,
-                                  ),
-                                ),
+                                Text("$batteryHealth%", style: const TextStyle(fontSize: 52, fontWeight: FontWeight.bold, color: Colors.black87)),
                                 const SizedBox(height: 8),
-                                Text(
-                                  "Health Score",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.grey[600],
-                                  ),
-                                ),
+                                Text("Health Score", style: TextStyle(fontSize: 12, color: Colors.grey[600])),
                               ],
                             ),
                           ),
@@ -931,90 +657,36 @@ class _SohScreenState extends State<SohScreen>
 
                     const SizedBox(height: 30),
 
-                    // Status Badge
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 24, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: statusColor.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: statusColor.withOpacity(0.4),
-                          width: 2,
-                        ),
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                      decoration: BoxDecoration(color: statusColor.withOpacity(0.2), borderRadius: BorderRadius.circular(20), border: Border.all(color: statusColor.withOpacity(0.4), width: 2)),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            batteryHealth > 80
-                                ? Icons.check_circle
-                                : Icons.info,
-                            color: statusColor,
-                            size: 20,
-                          ),
+                          Icon(batteryHealth > 80 ? Icons.check_circle : Icons.info, color: statusColor, size: 20),
                           const SizedBox(width: 8),
-                          Text(
-                            status,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: statusColor,
-                            ),
-                          ),
+                          Text(status, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: statusColor)),
                         ],
                       ),
                     ),
 
                     const SizedBox(height: 30),
 
-                    // Details Card
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 12,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 12, offset: const Offset(0, 8))]),
                       child: Column(
                         children: [
-                          _buildDetailRow(
-                            icon: Icons.schedule,
-                            label: "Estimated Remaining Life",
-                            value: "$estimatedLife Years",
-                            color: const Color(0xFF4facfe),
-                          ),
+                          _buildDetailRow(icon: Icons.schedule, label: "RUL (Remaining Useful Life)", value: "$estimatedLife Years", color: const Color(0xFF4facfe)),
                           const SizedBox(height: 16),
-                          Container(
-                            height: 1,
-                            color: Colors.grey[200],
-                          ),
+                          Container(height: 1, color: Colors.grey[200]),
                           const SizedBox(height: 16),
-                          _buildDetailRow(
-                            icon: Icons.refresh,
-                            label: "Cycle Count",
-                            value: "$cycleCount",
-                            color: const Color(0xFF00f2fe),
-                          ),
+                          _buildDetailRow(icon: Icons.refresh, label: "Cycle Count", value: "$cycleCount", color: const Color(0xFF00f2fe)),
                           const SizedBox(height: 16),
-                          Container(
-                            height: 1,
-                            color: Colors.grey[200],
-                          ),
+                          Container(height: 1, color: Colors.grey[200]),
                           const SizedBox(height: 16),
-                          _buildDetailRow(
-                            icon: Icons.trending_down,
-                            label: "Capacity Fade",
-                            value: "${capacityFade.toStringAsFixed(1)}%",
-                            color: const Color(0xFFff6b6b),
-                          ),
+                          _buildDetailRow(icon: Icons.trending_down, label: "Capacity Fade", value: "${capacityFade.toStringAsFixed(1)}%", color: const Color(0xFFff6b6b)),
                         ],
                       ),
                     ),
@@ -1025,85 +697,49 @@ class _SohScreenState extends State<SohScreen>
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 12,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 12, offset: const Offset(0, 8))]),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            "Cycle Count Trend",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
-                          ),
+                          const Text("Cycle Count Trend", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87)),
                           const SizedBox(height: 16),
                           FutureBuilder<List<BatteryData>>(
                             future: _historicalDataFuture,
                             builder: (context, snapshot) {
-                              if (snapshot.hasData &&
-                                  snapshot.data != null &&
-                                  snapshot.data!.isNotEmpty) {
+                              if (snapshot.hasData && snapshot.data != null && snapshot.data!.isNotEmpty) {
                                 final data = snapshot.data!;
+                                
+                                // DYNAMIC CHART SCALING FIX
+                                double maxCycle = data.map((e) => e.cycleCount.toDouble()).reduce(max);
+                                double minCycle = data.map((e) => e.cycleCount.toDouble()).reduce(min);
+                                if (maxCycle == minCycle) { maxCycle += 50; minCycle = max(0, minCycle - 50); }
+
                                 return SizedBox(
                                   height: 200,
                                   child: LineChart(
                                     LineChartData(
+                                      minY: minCycle, maxY: maxCycle,
                                       lineBarsData: [
                                         LineChartBarData(
-                                          spots: List.generate(
-                                            data.length,
-                                            (index) => FlSpot(
-                                              index.toDouble(),
-                                              data[index].cycleCount.toDouble(),
-                                            ),
-                                          ),
-                                          isCurved: true,
-                                          color: const Color(0xFF00f2fe),
-                                          barWidth: 2,
-                                          dotData: const FlDotData(show: false),
-                                          belowBarData: BarAreaData(
-                                            show: true,
-                                            color: const Color(0xFF00f2fe)
-                                                .withOpacity(0.2),
-                                          ),
+                                          spots: List.generate(data.length, (index) => FlSpot(index.toDouble(), data[index].cycleCount.toDouble())),
+                                          isCurved: true, color: const Color(0xFF00f2fe), barWidth: 2, dotData: const FlDotData(show: false),
+                                          belowBarData: BarAreaData(show: true, color: const Color(0xFF00f2fe).withOpacity(0.2)),
                                         ),
                                       ],
                                       titlesData: const FlTitlesData(
                                         show: true,
-                                        bottomTitles: AxisTitles(
-                                          sideTitles:
-                                              SideTitles(showTitles: false),
-                                        ),
-                                        leftTitles: AxisTitles(
-                                          sideTitles: SideTitles(
-                                            showTitles: true,
-                                          ),
-                                        ),
+                                        bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                        topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                        rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                        leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
                                       ),
                                       borderData: FlBorderData(show: false),
-                                      gridData: const FlGridData(
-                                          show: true, drawVerticalLine: false),
+                                      gridData: const FlGridData(show: true, drawVerticalLine: false),
                                     ),
                                   ),
                                 );
                               }
-                              return const SizedBox(
-                                height: 200,
-                                child: Center(
-                                  child: CircularProgressIndicator(),
-                                ),
-                              );
+                              return const SizedBox(height: 200, child: Center(child: CircularProgressIndicator()));
                             },
                           ),
                         ],
@@ -1116,85 +752,49 @@ class _SohScreenState extends State<SohScreen>
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 12,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 12, offset: const Offset(0, 8))]),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            "Capacity Fade Trend",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
-                          ),
+                          const Text("Capacity Fade Trend (%)", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87)),
                           const SizedBox(height: 16),
                           FutureBuilder<List<BatteryData>>(
                             future: _historicalDataFuture,
                             builder: (context, snapshot) {
-                              if (snapshot.hasData &&
-                                  snapshot.data != null &&
-                                  snapshot.data!.isNotEmpty) {
+                              if (snapshot.hasData && snapshot.data != null && snapshot.data!.isNotEmpty) {
                                 final data = snapshot.data!;
+                                
+                                // DYNAMIC CHART SCALING FIX
+                                double maxFade = data.map((e) => e.capacityFade).reduce(max);
+                                double minFade = data.map((e) => e.capacityFade).reduce(min);
+                                if (maxFade == minFade) { maxFade += 5.0; minFade = max(0.0, minFade - 5.0); }
+
                                 return SizedBox(
                                   height: 200,
                                   child: LineChart(
                                     LineChartData(
+                                      minY: minFade, maxY: maxFade,
                                       lineBarsData: [
                                         LineChartBarData(
-                                          spots: List.generate(
-                                            data.length,
-                                            (index) => FlSpot(
-                                              index.toDouble(),
-                                              data[index].capacityFade,
-                                            ),
-                                          ),
-                                          isCurved: true,
-                                          color: const Color(0xFFff6b6b),
-                                          barWidth: 2,
-                                          dotData: const FlDotData(show: false),
-                                          belowBarData: BarAreaData(
-                                            show: true,
-                                            color: const Color(0xFFff6b6b)
-                                                .withOpacity(0.2),
-                                          ),
+                                          spots: List.generate(data.length, (index) => FlSpot(index.toDouble(), data[index].capacityFade)),
+                                          isCurved: true, color: const Color(0xFFff6b6b), barWidth: 2, dotData: const FlDotData(show: false),
+                                          belowBarData: BarAreaData(show: true, color: const Color(0xFFff6b6b).withOpacity(0.2)),
                                         ),
                                       ],
                                       titlesData: const FlTitlesData(
                                         show: true,
-                                        bottomTitles: AxisTitles(
-                                          sideTitles:
-                                              SideTitles(showTitles: false),
-                                        ),
-                                        leftTitles: AxisTitles(
-                                          sideTitles: SideTitles(
-                                            showTitles: true,
-                                          ),
-                                        ),
+                                        bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                        topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                        rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                        leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
                                       ),
                                       borderData: FlBorderData(show: false),
-                                      gridData: const FlGridData(
-                                          show: true, drawVerticalLine: false),
+                                      gridData: const FlGridData(show: true, drawVerticalLine: false),
                                     ),
                                   ),
                                 );
                               }
-                              return const SizedBox(
-                                height: 200,
-                                child: Center(
-                                  child: CircularProgressIndicator(),
-                                ),
-                              );
+                              return const SizedBox(height: 200, child: Center(child: CircularProgressIndicator()));
                             },
                           ),
                         ],
@@ -1203,35 +803,16 @@ class _SohScreenState extends State<SohScreen>
 
                     const SizedBox(height: 20),
 
-                    // Battery Health Tips
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.15),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: Colors.white24,
-                          width: 1.5,
-                        ),
-                      ),
+                      decoration: BoxDecoration(color: Colors.white.withOpacity(0.15), borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.white24, width: 1.5)),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.lightbulb,
-                            color: Colors.white,
-                            size: 20,
-                          ),
+                          const Icon(Icons.lightbulb, color: Colors.white, size: 20),
                           const SizedBox(width: 12),
                           const Expanded(
-                            child: Text(
-                              "Keep battery between 20-80% for optimal health",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
-                                height: 1.4,
-                              ),
-                            ),
+                            child: Text("Keep battery between 20-80% for optimal health", style: TextStyle(color: Colors.white, fontSize: 13, height: 1.4)),
                           ),
                         ],
                       ),
@@ -1248,51 +829,25 @@ class _SohScreenState extends State<SohScreen>
     );
   }
 
-  Widget _buildDetailRow({
-    required IconData icon,
-    required String label,
-    required String value,
-    required Color color,
-  }) {
+  Widget _buildDetailRow({required IconData icon, required String label, required String value, required Color color}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
           children: [
-            Icon(
-              icon,
-              color: color,
-              size: 20,
-            ),
+            Icon(icon, color: color, size: 20),
             const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  label,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
-                  ),
-                ),
+                Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
                 const SizedBox(height: 2),
-                Text(
-                  value,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
-                ),
+                Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87)),
               ],
             ),
           ],
         ),
-        Icon(
-          Icons.arrow_forward_ios,
-          color: Colors.grey[300],
-          size: 16,
-        ),
+        Icon(Icons.arrow_forward_ios, color: Colors.grey[300], size: 16),
       ],
     );
   }

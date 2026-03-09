@@ -1,8 +1,8 @@
 import 'package:firebase_database/firebase_database.dart';
 
 class BatteryData {
-  final double soc; 
-  final double soh; 
+  final double soc; // State of Charge
+  final double soh; // State of Health
   final double voltage;
   final double current;
   final double temperature;
@@ -26,31 +26,17 @@ class BatteryData {
   factory BatteryData.fromJson(Map<dynamic, dynamic> json) {
     final predictions = json['predictions'] as Map<dynamic, dynamic>? ?? {};
     final rawData = json['raw_data'] as Map<dynamic, dynamic>? ?? {};
-
-    // 1. Extract the real metrics from your Render backend
-    double actualSoc = (predictions['SOC'] as num?)?.toDouble() ?? 0.0;
-    double actualSoh = (predictions['SOH'] as num?)?.toDouble() ?? 100.0;
-
-    // 2. Mathematically derive the UI metrics based on the real SOH
-    // Capacity Fade is the percentage of health lost
-    double calcCapacityFade = 100.0 - actualSoh;
-    
-    // Estimate: 1% health loss roughly equals 50 charge cycles
-    int calcCycleCount = (calcCapacityFade * 50).toInt();
-    
-    // Estimate: Remaining life based on a 5-year optimal span
-    int calcLife = ((actualSoh - 70) / 30 * 5).toInt();
-    if (calcLife < 0) calcLife = 0; // Prevent negative years
+    final metadata = json['metadata'] as Map<dynamic, dynamic>? ?? {};
 
     return BatteryData(
-      soc: actualSoc,
-      soh: actualSoh,
+      soc: (predictions['SOC'] as num?)?.toDouble() ?? 0.0,
+      soh: (predictions['SOH'] as num?)?.toDouble() ?? 100.0,
       voltage: (rawData['voltage'] as num?)?.toDouble() ?? 0.0,
       current: (rawData['current'] as num?)?.toDouble() ?? 0.0,
-      temperature: (rawData['temperature'] as num?)?.toDouble() ?? 35.0,
-      cycleCount: calcCycleCount,
-      capacityFade: calcCapacityFade,
-      estimatedRemainingLife: calcLife,
+      temperature: (rawData['temperature'] as num?)?.toDouble() ?? 0.0,
+      cycleCount: (predictions['cycle_count'] as num?)?.toInt() ?? 0,
+      capacityFade: (predictions['capacity_fade'] as num?)?.toDouble() ?? 0.0,
+      estimatedRemainingLife: (predictions['estimated_remaining_life'] as num?)?.toInt() ?? 0,
       timestamp: DateTime.now(),
     );
   }
@@ -75,10 +61,8 @@ class BatteryService {
         .onValue
         .map((event) {
           if (event.snapshot.value != null) {
-            final rawMap = event.snapshot.value as Map<dynamic, dynamic>;
-            // FIX: Extract the actual data payload from inside the Firebase push ID key
-            final actualData = rawMap.values.first as Map<dynamic, dynamic>;
-            return BatteryData.fromJson(actualData);
+            final data = event.snapshot.value as Map<dynamic, dynamic>;
+            return BatteryData.fromJson(data);
           }
           throw Exception('No battery data available');
         });
@@ -92,10 +76,8 @@ class BatteryService {
           .get();
       
       if (snapshot.exists && snapshot.value != null) {
-        final rawMap = snapshot.value as Map<dynamic, dynamic>;
-        // FIX: Extract the actual data payload from inside the Firebase push ID key
-        final actualData = rawMap.values.first as Map<dynamic, dynamic>;
-        return BatteryData.fromJson(actualData);
+        final data = snapshot.value as Map<dynamic, dynamic>;
+        return BatteryData.fromJson(data);
       }
       throw Exception('No battery data available');
     } catch (e) {
@@ -117,7 +99,6 @@ class BatteryService {
         
         dataMap.forEach((key, value) {
           if (value is Map<dynamic, dynamic>) {
-            // value is already the inner object here, so fromJson works perfectly
             dataList.add(BatteryData.fromJson(value));
           }
         });

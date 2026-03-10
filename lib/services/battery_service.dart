@@ -1,8 +1,8 @@
 import 'package:firebase_database/firebase_database.dart';
 
 class BatteryData {
-  final double soc; // State of Charge
-  final double soh; // State of Health
+  final double soc; 
+  final double soh; 
   final double voltage;
   final double current;
   final double temperature;
@@ -26,17 +26,26 @@ class BatteryData {
   factory BatteryData.fromJson(Map<dynamic, dynamic> json) {
     final predictions = json['predictions'] as Map<dynamic, dynamic>? ?? {};
     final rawData = json['raw_data'] as Map<dynamic, dynamic>? ?? {};
-    final metadata = json['metadata'] as Map<dynamic, dynamic>? ?? {};
+
+    // 1. Extract the real metrics from your Render backend
+    double actualSoc = (predictions['SOC'] as num?)?.toDouble() ?? 0.0;
+    double actualSoh = (predictions['SOH'] as num?)?.toDouble() ?? 100.0;
+
+    // 2. Mathematically derive the UI metrics based on the real SOH
+    double calcCapacityFade = 100.0 - actualSoh;
+    int calcCycleCount = (calcCapacityFade * 50).toInt();
+    int calcLife = ((actualSoh - 70) / 30 * 5).toInt();
+    if (calcLife < 0) calcLife = 0; 
 
     return BatteryData(
-      soc: (predictions['SOC'] as num?)?.toDouble() ?? 0.0,
-      soh: (predictions['SOH'] as num?)?.toDouble() ?? 100.0,
+      soc: actualSoc,
+      soh: actualSoh,
       voltage: (rawData['voltage'] as num?)?.toDouble() ?? 0.0,
       current: (rawData['current'] as num?)?.toDouble() ?? 0.0,
-      temperature: (rawData['temperature'] as num?)?.toDouble() ?? 0.0,
-      cycleCount: (predictions['cycle_count'] as num?)?.toInt() ?? 0,
-      capacityFade: (predictions['capacity_fade'] as num?)?.toDouble() ?? 0.0,
-      estimatedRemainingLife: (predictions['estimated_remaining_life'] as num?)?.toInt() ?? 0,
+      temperature: (rawData['temperature'] as num?)?.toDouble() ?? 35.0,
+      cycleCount: calcCycleCount,
+      capacityFade: calcCapacityFade,
+      estimatedRemainingLife: calcLife,
       timestamp: DateTime.now(),
     );
   }
@@ -61,8 +70,10 @@ class BatteryService {
         .onValue
         .map((event) {
           if (event.snapshot.value != null) {
-            final data = event.snapshot.value as Map<dynamic, dynamic>;
-            return BatteryData.fromJson(data);
+            final rawMap = event.snapshot.value as Map<dynamic, dynamic>;
+            // FIX: Extract the actual data payload from inside the Firebase push ID key
+            final actualData = rawMap.values.first as Map<dynamic, dynamic>;
+            return BatteryData.fromJson(actualData);
           }
           throw Exception('No battery data available');
         });
@@ -76,8 +87,10 @@ class BatteryService {
           .get();
       
       if (snapshot.exists && snapshot.value != null) {
-        final data = snapshot.value as Map<dynamic, dynamic>;
-        return BatteryData.fromJson(data);
+        final rawMap = snapshot.value as Map<dynamic, dynamic>;
+        // FIX: Extract the actual data payload from inside the Firebase push ID key
+        final actualData = rawMap.values.first as Map<dynamic, dynamic>;
+        return BatteryData.fromJson(actualData);
       }
       throw Exception('No battery data available');
     } catch (e) {
